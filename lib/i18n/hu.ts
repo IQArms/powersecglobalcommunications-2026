@@ -151,4 +151,47 @@ export const hu: Dictionary = {
     prompt: 'Kit kellene elsőként elérned? Honnan tudnák, hogy jól vagy?',
     shareText: 'Egy 3 perces történet arról, mi történik, amikor hirtelen megszűnik a kommunikáció.',
   },
+  compare: {
+    eyebrow: 'Egymás mellett',
+    title: 'Kapcsolat akkor is, amikor nincs hálózat',
+    phoneLabel: 'Okostelefon',
+    phoneStatus: ['Nincs szolgáltatás', 'Nincs internet', 'Nincs térerő'],
+    deviceLabel: 'ANVURM',
+    deviceMessages: ['Csapat elérhető', 'Üzenet elküldve', 'Kapcsolat aktív'],
+    deviceTeam: 'Terepi csapat',
+    conventional: 'Hagyományos hálózat',
+    maintained: 'Kapcsolat fenntartva',
+    phoneAlt: 'Egy okostelefon, amelyen nincs szolgáltatás, nincs internet és nincs térerő.',
+    deviceAlt: 'Egy strapabíró ANVURM kézi eszköz, amely aktív kapcsolatot mutat a csapattal.',
+  },
+  solutions: {
+    eyebrow: 'Lehetséges megoldások',
+    title: 'Felkészülés a váratlanra',
+    intro: [
+      'A kommunikációs kiesések nem mindig előzhetők meg.',
+      'De a hatásuk csökkenthető.',
+      'A szervezetek felkészülhetnek még a válsághelyzet előtt.',
+    ],
+    cards: {
+      planning: { title: 'Tervezés', body: 'A kommunikációs terveket még a válság előtt kell elkészíteni.' },
+      training: { title: 'Felkészítés', body: 'Az embereknek tudniuk kell, hogyan működjenek együtt kiesés esetén.' },
+      awareness: { title: 'Közös helyzetkép', body: 'A csapatoknak ugyanazt a helyzetet kell látniuk.' },
+      resilient: { title: 'Ellenálló kommunikáció', body: 'Alternatív kommunikációs utak segítenek kapcsolatban maradni.' },
+    },
+    capabilities: {
+      communication: 'Kommunikáció',
+      coordination: 'Koordináció',
+      awareness: 'Helyzetkép',
+      decision: 'Döntéstámogatás',
+    },
+    visualLabel: 'Egy okostelefon, amely négy képességhez kapcsolódik: kommunikáció, koordináció, helyzetkép és döntéstámogatás.',
+    finalA: 'A cél nem a technológia.',
+    finalB:
+      'A cél az, hogy az emberek kapcsolatban maradjanak, információt kapjanak és együtt tudjanak működni akkor is, amikor ez a legfontosabb.',
+    learnMoreTitle: 'Tudjon meg többet',
+    learnMoreBody:
+      'Egyre több szervezet foglalkozik olyan kommunikációs, koordinációs és helyzetkép-megoldásokkal, amelyek segítenek fenntartani a működőképességet váratlan események során.',
+    restart: 'Újrakezdés',
+    share: 'Megosztás',
+  },
 }
