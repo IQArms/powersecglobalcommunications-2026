@@ -9,6 +9,7 @@ import { LanguageSwitch } from './language-switch'
 import { AnotherWayScreen } from './screens/another-way-screen'
 import { ChooseScreen } from './screens/choose-screen'
 import { CollapseScreen } from './screens/collapse-screen'
+import { CompareScreen } from './screens/compare-screen'
 import { FinalScreen } from './screens/final-screen'
 import { HumanScreen } from './screens/human-screen'
 import { ReflectionScreen } from './screens/reflection-screen'
@@ -17,7 +18,7 @@ import { SolutionsScreen } from './screens/solutions-screen'
 import { WelcomeScreen } from './screens/welcome-screen'
 import { WorksScreen } from './screens/works-screen'
 
-const STEPS = ['welcome', 'choose', 'works', 'collapse', 'human', 'another', 'restored', 'reflection', 'final', 'solutions'] as const
+const STEPS = ['welcome', 'choose', 'works', 'collapse', 'human', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
 const CHAPTERS = STEPS.length - 1
 
 export function StoryApp() {
@@ -97,6 +98,7 @@ function Story() {
             {current === 'restored' && <RestoredScreen scenario={scenario} />}
             {current === 'reflection' && <ReflectionScreen />}
             {current === 'final' && <FinalScreen />}
+            {current === 'compare' && <CompareScreen />}
             {current === 'solutions' && (
               <SolutionsScreen
                 scenario={scenario}
