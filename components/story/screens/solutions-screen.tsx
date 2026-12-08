@@ -97,6 +97,17 @@ export function SolutionsScreen({ scenario, onRestart }: { scenario: ScenarioId;
           <ChevronDown className="size-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <p className="px-6 pb-6 leading-relaxed text-muted-foreground text-pretty">{sol.learnMoreBody}</p>
+        <a
+          href="https://anvurm.com/user?ref=KNOCHL"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-6 mb-6 flex flex-col gap-2 rounded-2xl bg-cyan-400/[0.04] px-5 py-4 text-center ring-1 ring-cyan-400/20 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+        >
+          <span className="font-semibold text-cyan-300">A kommunikáció nem áll meg a történet végén.</span>
+          <span className="leading-relaxed text-muted-foreground text-pretty">
+            Fedezze fel, hogyan lehet felkészülni arra, amikor a megszokott kommunikációs rendszerek nem állnak rendelkezésre.
+          </span>
+        </a>
       </details>
 
       <EndButtons onRestart={onRestart} />
