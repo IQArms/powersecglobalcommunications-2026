@@ -1,0 +1,160 @@
+export const en = {
+  meta: {
+    languageName: 'English',
+    shortName: 'EN',
+  },
+  ui: {
+    start: 'Start',
+    continue: 'Continue',
+    back: 'Back',
+    restart: 'Restart the story',
+    share: 'Share the story',
+    shared: 'Link copied',
+    replay: 'Watch again',
+    language: 'Language',
+    progress: 'Chapter {current} of {total}',
+    skipToContent: 'Skip to story',
+  },
+  welcome: {
+    title: 'When the Network Disappears',
+    subtitleA: 'Most people never think about communication.',
+    subtitleB: 'Until it stops working.',
+    duration: 'An interactive story · about 3 minutes',
+  },
+  choose: {
+    eyebrow: 'Choose a situation',
+    title: 'Where are you when it happens?',
+    hint: 'Tap one to begin.',
+  },
+  scenarios: {
+    blackout: {
+      title: 'Major Power Outage',
+      description: 'The whole city goes dark at once.',
+      place: 'City centre',
+      outgoing: "Power's out everywhere. Are you home?",
+      incoming: 'Where are you? Please answer.',
+      team: 'Is everyone on shift okay?',
+      alt: 'A dark city street at dusk with people using phone flashlights during a power outage',
+    },
+    flood: {
+      title: 'Flood',
+      description: 'The river rises faster than anyone expected.',
+      place: 'River street',
+      outgoing: 'Water is rising on our street. Where are you?',
+      incoming: 'Are you safe? The bridge is closed.',
+      team: 'Who can reach the north side?',
+      alt: 'A flooded village street with a person in a raincoat looking at their phone',
+    },
+    wildfire: {
+      title: 'Wildfire',
+      description: 'Smoke on the horizon, and it is moving.',
+      place: 'North road',
+      outgoing: 'Smoke is getting closer. Are you leaving?',
+      incoming: 'Which road are you taking?',
+      team: 'Check in when you reach the meeting point.',
+      alt: 'A family by their car watching a distant wildfire on a hillside at twilight',
+    },
+    remote: {
+      title: 'Remote Work Site',
+      description: 'Hours from the nearest town, with a crew to look after.',
+      place: 'Site 4, north ridge',
+      outgoing: 'Crew at site 4 — can anyone hear me?',
+      incoming: 'Did the morning team arrive?',
+      team: 'Report your positions, please.',
+      alt: 'Workers in high-visibility jackets at a remote site, one holding up a phone looking for signal',
+    },
+    border: {
+      title: 'Border Region',
+      description: 'A quiet road where coverage was always thin.',
+      place: 'Village road',
+      outgoing: "I'm near the village road. Can you reach me?",
+      incoming: 'Did you make it to the village?',
+      team: 'Is the road still open?',
+      alt: 'A lonely rural road at dusk winding through fields toward a small village',
+    },
+  },
+  phone: {
+    noService: 'No Service',
+    searching: 'Searching…',
+    localLink: 'Local link',
+    messages: 'Messages',
+    maps: 'Maps',
+    internet: 'Internet',
+    signal: 'Signal',
+    navigation: 'Navigation',
+    online: 'Online',
+    offline: 'Offline',
+    delivered: 'Delivered',
+    notDelivered: 'Not Delivered',
+    sending: 'Sending…',
+    calling: 'Calling…',
+    callFailed: 'Call Failed',
+    mapsNotUpdating: 'Map not updating',
+    lastSeen: 'Last known location · 2 h ago',
+    youAreHere: 'You are here',
+    eta: '12 min · route ready',
+    contactFamily: 'Mom',
+    contactTeam: 'Team',
+    contactFriend: 'Anna',
+    now: 'now',
+    unread: '{count} unread',
+    unknown: 'Unknown',
+    teamNearby: '4 people nearby',
+  },
+  works: {
+    title: 'Everything is working.',
+    body: 'Calls connect. Messages arrive. The map knows where you are.',
+  },
+  collapse: {
+    eyebrow: 'Then, without warning',
+    lines: [
+      'You try to call someone.',
+      'The call fails.',
+      'You send a message.',
+      'It never arrives.',
+    ],
+  },
+  human: {
+    eyebrow: 'The human problem',
+    lines: [
+      "Your family doesn't know where you are.",
+      "Your team doesn't know if you're safe.",
+      'Nobody shares the same picture anymore.',
+    ],
+    familyLabel: 'Family',
+    teamLabel: 'Team',
+    pictureLabel: 'Shared picture',
+  },
+  another: {
+    eyebrow: 'Another way',
+    title:
+      'What if communication could continue even when normal infrastructure is unavailable?',
+    caption: 'Phone to small nearby devices to phone — passing the message hand to hand.',
+    you: 'You',
+    them: 'Your family',
+  },
+  restored: {
+    title: 'Communication is restored.',
+    body: 'People can work together again.',
+    items: ['Message delivered', 'Location shared', 'Status updated', 'Teams coordinated'],
+    statusSafe: "I'm safe",
+  },
+  reflection: {
+    a: "The biggest problem wasn't losing the network.",
+    b: 'The biggest problem was losing connection with people.',
+  },
+  final: {
+    eyebrow: 'One last question',
+    question: 'What would happen if your organization lost communication for one day?',
+    prompt: 'Who would you need to reach first? How would they know you are okay?',
+    shareText: 'A 3-minute story about what happens when communication suddenly stops.',
+  },
+}
+
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? Widen<U>[]
+    : { [K in keyof T]: Widen<T[K]> }
+
+export type Dictionary = Widen<typeof en>
