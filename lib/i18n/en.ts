@@ -149,6 +149,35 @@ export const en = {
     prompt: 'Who would you need to reach first? How would they know you are okay?',
     shareText: 'A 3-minute story about what happens when communication suddenly stops.',
   },
+  solutions: {
+    eyebrow: 'Possible Solutions',
+    title: 'Preparing for the Unexpected',
+    intro: [
+      'Communication failures cannot always be prevented.',
+      'But their impact can be reduced.',
+      'Organizations can prepare before a crisis happens.',
+    ],
+    cards: {
+      planning: { title: 'Planning', body: 'Create communication plans before they are needed.' },
+      training: { title: 'Training', body: 'People must know what to do when normal systems become unavailable.' },
+      awareness: { title: 'Situational Awareness', body: 'Teams need a shared picture of what is happening.' },
+      resilient: { title: 'Resilient Communication', body: 'Alternative communication paths help people stay connected.' },
+    },
+    capabilities: {
+      communication: 'Communication',
+      coordination: 'Coordination',
+      awareness: 'Situational Awareness',
+      decision: 'Decision Support',
+    },
+    visualLabel: 'A smartphone connected to four capabilities: communication, coordination, situational awareness and decision support.',
+    finalA: 'The goal is not technology.',
+    finalB: 'The goal is helping people stay connected, informed and coordinated when it matters most.',
+    learnMoreTitle: 'Learn More',
+    learnMoreBody:
+      'Many organizations are exploring resilient communication, coordination and situational awareness capabilities to improve operational continuity during disruptions.',
+    restart: 'Restart Journey',
+    share: 'Share Experience',
+  },
 }
 
 type Widen<T> = T extends string

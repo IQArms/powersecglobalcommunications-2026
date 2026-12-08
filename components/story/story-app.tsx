@@ -13,10 +13,11 @@ import { FinalScreen } from './screens/final-screen'
 import { HumanScreen } from './screens/human-screen'
 import { ReflectionScreen } from './screens/reflection-screen'
 import { RestoredScreen } from './screens/restored-screen'
+import { SolutionsScreen } from './screens/solutions-screen'
 import { WelcomeScreen } from './screens/welcome-screen'
 import { WorksScreen } from './screens/works-screen'
 
-const STEPS = ['welcome', 'choose', 'works', 'collapse', 'human', 'another', 'restored', 'reflection', 'final'] as const
+const STEPS = ['welcome', 'choose', 'works', 'collapse', 'human', 'another', 'restored', 'reflection', 'final', 'solutions'] as const
 const CHAPTERS = STEPS.length - 1
 
 export function StoryApp() {
@@ -41,7 +42,7 @@ function Story() {
   const handleCollapseDone = useCallback((done: boolean) => setCollapseDone(done), [])
 
   const current = STEPS[step]
-  const showContinue = step >= 2 && step <= 7
+  const showContinue = step >= 2 && step < STEPS.length - 1
   const continueBlocked = current === 'collapse' && !collapseDone
 
   return (
@@ -95,8 +96,10 @@ function Story() {
             {current === 'another' && <AnotherWayScreen />}
             {current === 'restored' && <RestoredScreen scenario={scenario} />}
             {current === 'reflection' && <ReflectionScreen />}
-            {current === 'final' && (
-              <FinalScreen
+            {current === 'final' && <FinalScreen />}
+            {current === 'solutions' && (
+              <SolutionsScreen
+                scenario={scenario}
                 onRestart={() => {
                   setCollapseDone(false)
                   goTo(0)
