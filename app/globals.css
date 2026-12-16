@@ -40,25 +40,25 @@
 :root {
   color-scheme: dark;
   /* deep navy */
-  --background: #050b1a;
+  --background: #102b38;
   --foreground: #f4f7fc;
-  --card: #0b1630;
+  --card: #183d4b;
   --card-foreground: #f4f7fc;
-  --popover: #0b1630;
+  --popover: #183d4b;
   --popover-foreground: #f4f7fc;
   /* cyan highlight */
   --primary: #5fe1f2;
   --primary-foreground: #04121f;
-  --secondary: #12223f;
+  --secondary: #1d4655;
   --secondary-foreground: #f4f7fc;
-  --muted: #0e1b35;
+  --muted: #1a3b4b;
   /* soft blue */
-  --muted-foreground: #8fa9cf;
-  --accent: #8fa9cf;
+  --muted-foreground: #b6d2dc;
+  --accent: #b6d2dc;
   --accent-foreground: #04121f;
   --destructive: #ff7b7b;
-  --border: rgba(143, 169, 207, 0.16);
-  --input: rgba(143, 169, 207, 0.22);
+  --border: rgba(182, 210, 220, 0.24);
+  --input: rgba(182, 210, 220, 0.3);
   --ring: #5fe1f2;
   --bezel: #030509;
   --frame: #2b3347;
@@ -71,6 +71,10 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    background-image: linear-gradient(rgba(16, 43, 56, 0.78), rgba(16, 43, 56, 0.9)), url('/images/scenario-blackout.png');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
     -webkit-tap-highlight-color: transparent;
   }
 }
