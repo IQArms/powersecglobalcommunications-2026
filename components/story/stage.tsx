@@ -12,7 +12,7 @@ export function StoryStage({ visual, children, className, backdrop }: { visual: 
         className,
       )}
     >
-      {backdrop === 'sunny' && <><div className="absolute inset-0 -z-20 bg-[url('/images/scenario-border.png')] bg-cover bg-center" aria-hidden="true" /><div className="absolute inset-0 -z-10 bg-linear-to-br from-sky-200/75 via-amber-100/45 to-background/80" aria-hidden="true" /></>}
+      {backdrop === 'sunny' && <><div className="absolute inset-0 -z-20 bg-[url('/images/scenario-remote.png')] bg-cover bg-center brightness-125 saturate-110" aria-hidden="true" /><div className="absolute inset-0 -z-10 bg-linear-to-br from-sky-100/80 via-white/55 to-background/55" aria-hidden="true" /></>}
       <div className="relative z-10 flex justify-center">{visual}</div>
       <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-3 text-center lg:items-start lg:text-left">
         {children}
