@@ -13,7 +13,7 @@ export function RestoredScreen({ scenario }: { scenario: ScenarioId }) {
   const p = t.phone
 
   return (
-    <StoryStage
+    <StoryStage backdrop="sunny"
       visual={
         <Phone signal="local" className={phoneSize} label={t.restored.items.join(', ')}>
           <p className="border-b border-foreground/10 pb-[0.5em] text-center text-[0.85em] font-semibold">{p.contactFamily}</p>

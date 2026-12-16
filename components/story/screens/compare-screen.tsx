@@ -95,7 +95,7 @@ function DeviceSide() {
 
   return (
     <div role="img" aria-label={c.deviceAlt} className={cn('relative', deviceWidth)}>
-      <div className="pointer-events-none absolute inset-x-[-25%] inset-y-[5%] rounded-full bg-primary/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-[-35%] inset-y-[-5%] rounded-full bg-primary/35 blur-3xl" aria-hidden="true" />
       <div className="relative aspect-[320/720] [container-type:inline-size]">
         <div className="absolute left-[13.8%] top-[20.6%] z-10 h-[61.4%] w-[74.4%] overflow-hidden rounded-[4cqw] bg-linear-to-b from-secondary to-background">
           <div className="flex h-full flex-col gap-[3.5cqw] p-[4cqw] text-[5.4cqw]">
@@ -121,7 +121,7 @@ function DeviceSide() {
             </div>
           </div>
         </div>
-        <Image src="/images/anvurm-device.png" alt="" fill sizes="240px" className="pointer-events-none object-contain drop-shadow-[0_2rem_3rem_rgba(0,0,0,0.6)]" priority />
+        <Image src="/images/anvurm-device.png" alt="" fill sizes="240px" className="pointer-events-none object-contain drop-shadow-[0_2rem_3rem_rgba(0,255,255,0.28)]" priority />
       </div>
     </div>
   )

@@ -3,16 +3,18 @@ import { cn } from '@/lib/utils'
 
 export const phoneSize = 'w-[min(64vw,26dvh,300px)] lg:w-[min(320px,34dvh)]'
 
-export function StoryStage({ visual, children, className }: { visual: ReactNode; children: ReactNode; className?: string }) {
+export function StoryStage({ visual, children, className, backdrop }: { visual: ReactNode; children: ReactNode; className?: string; backdrop?: 'sunny' }) {
   return (
     <div
       className={cn(
-        'mx-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-5xl lg:flex-row lg:justify-center lg:gap-20',
+        'relative isolate mx-auto flex w-full max-w-md flex-col items-center gap-6 overflow-hidden rounded-[2rem] lg:max-w-5xl lg:flex-row lg:justify-center lg:gap-20',
+        backdrop === 'sunny' && 'px-5 py-8 ring-1 ring-amber-200/20 sm:px-10 sm:py-12',
         className,
       )}
     >
-      <div className="flex justify-center">{visual}</div>
-      <div className="flex w-full max-w-md flex-col items-center gap-3 text-center lg:items-start lg:text-left">
+      {backdrop === 'sunny' && <><div className="absolute inset-0 -z-20 bg-[url('/images/scenario-border.png')] bg-cover bg-center" aria-hidden="true" /><div className="absolute inset-0 -z-10 bg-linear-to-br from-sky-200/75 via-amber-100/45 to-background/80" aria-hidden="true" /></>}
+      <div className="relative z-10 flex justify-center">{visual}</div>
+      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-3 text-center lg:items-start lg:text-left">
         {children}
       </div>
     </div>

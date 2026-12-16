@@ -13,7 +13,7 @@ export function WorksScreen({ scenario }: { scenario: ScenarioId }) {
   const p = t.phone
 
   return (
-    <StoryStage
+    <StoryStage backdrop="sunny"
       visual={
         <Phone signal="full" className={phoneSize} label={`${p.signal}, ${p.internet}, ${p.messages}, ${p.maps}: ${p.online}`}>
           <MapCard state="live" title={s.place} subtitle={p.eta} />
