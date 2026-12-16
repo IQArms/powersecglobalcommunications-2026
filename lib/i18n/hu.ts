@@ -118,6 +118,7 @@ export const hu: Dictionary = {
   },
   human: {
     eyebrow: 'Az emberi oldal',
+    title: 'Akiknek választ kell kapniuk',
     lines: [
       'A családod nem tudja, hol vagy.',
       'A csapatod nem tudja, biztonságban vagy-e.',
@@ -126,6 +127,12 @@ export const hu: Dictionary = {
     familyLabel: 'Család',
     teamLabel: 'Csapat',
     pictureLabel: 'Közös kép',
+    contacts: [
+      { label: 'Család · gyerek', phoneName: 'Kicsim', message: 'Hazajössz? Kérlek, válaszolj.' },
+      { label: 'Anya', phoneName: 'Anya', message: 'Biztonságban vagyok. Amint tudok, hívlak.' },
+      { label: 'Csapatvezető', phoneName: 'Béla', message: 'Erősítsd meg, hogy mindenki megvan.' },
+      { label: 'Főnök', phoneName: 'Főnök', message: 'Elment az áram. AZONNAL VEGYÉL SZÜNETMENTEST — KÜLÖNBEN MILLIÓ (€) KÁRUNK LESZ.' },
+    ],
   },
   another: {
     eyebrow: 'Egy másik út',

@@ -9,16 +9,16 @@ import { LanguageSwitch } from './language-switch'
 import { AnotherWayScreen } from './screens/another-way-screen'
 import { ChooseScreen } from './screens/choose-screen'
 import { CollapseScreen } from './screens/collapse-screen'
+import { ContactScreen } from './screens/contact-screen'
 import { CompareScreen } from './screens/compare-screen'
 import { FinalScreen } from './screens/final-screen'
-import { HumanScreen } from './screens/human-screen'
 import { ReflectionScreen } from './screens/reflection-screen'
 import { RestoredScreen } from './screens/restored-screen'
 import { SolutionsScreen } from './screens/solutions-screen'
 import { WelcomeScreen } from './screens/welcome-screen'
 import { WorksScreen } from './screens/works-screen'
 
-const STEPS = ['welcome', 'choose', 'works', 'collapse', 'human', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
+const STEPS = ['welcome', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
 const CHAPTERS = STEPS.length - 1
 
 export function StoryApp() {
@@ -93,7 +93,10 @@ function Story() {
             )}
             {current === 'works' && <WorksScreen scenario={scenario} />}
             {current === 'collapse' && <CollapseScreen scenario={scenario} onDone={handleCollapseDone} />}
-            {current === 'human' && <HumanScreen scenario={scenario} />}
+            {current === 'contact-family' && <ContactScreen contactIndex={0} />}
+            {current === 'contact-mom' && <ContactScreen contactIndex={1} />}
+            {current === 'contact-lead' && <ContactScreen contactIndex={2} />}
+            {current === 'contact-boss' && <ContactScreen contactIndex={3} />}
             {current === 'another' && <AnotherWayScreen />}
             {current === 'restored' && <RestoredScreen scenario={scenario} />}
             {current === 'reflection' && <ReflectionScreen />}

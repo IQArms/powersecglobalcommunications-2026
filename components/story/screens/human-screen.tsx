@@ -1,55 +1,46 @@
 'use client'
 
-import { Eye, Heart, MessageCircle, Users } from 'lucide-react'
+import { AlertTriangle, Eye, Heart, Users } from 'lucide-react'
 import type { ScenarioId } from '@/lib/i18n'
-import { format } from '@/lib/i18n'
 import { useLanguage } from '../language-provider'
 import { Phone } from '../phone/phone'
-import { MapCard, Notification } from '../phone/widgets'
-import { Eyebrow, Reveal, StoryStage, phoneSize } from '../stage'
+import { Notification } from '../phone/widgets'
+import { Eyebrow, Reveal, StoryStage } from '../stage'
 
 export function HumanScreen({ scenario }: { scenario: ScenarioId }) {
   const { t } = useLanguage()
-  const s = t.scenarios[scenario]
   const p = t.phone
-  const icons = [Heart, Users, Eye]
+  const icons = [Heart, Heart, Users, AlertTriangle]
 
   return (
     <StoryStage
       visual={
-        <Phone signal="none" className={phoneSize} dimmed label={t.human.lines.join(' ')}>
-          <div className="flex flex-col items-center pt-[0.4em] text-center">
-            <p className="font-display text-[3.2em] font-semibold leading-none tracking-tight">14:27</p>
-            <p className="text-[0.72em] text-muted-foreground">{format(p.unread, { count: 7 })}</p>
-          </div>
-          <div className="flex flex-1 flex-col justify-end gap-[0.45em]">
-            <Reveal delay={300}>
-              <Notification
-                app={p.messages}
-                title={p.contactFamily}
-                body={s.incoming}
-                time={p.now}
-                icon={<MessageCircle className="size-[0.9em]" />}
-              />
-            </Reveal>
-            <Reveal delay={1500}>
-              <Notification
-                app={p.messages}
-                title={p.contactTeam}
-                body={s.team}
-                time={p.now}
-                icon={<Users className="size-[0.9em]" />}
-                alert={p.notDelivered}
-              />
-            </Reveal>
-            <Reveal delay={2700}>
-              <MapCard state="stale" title={p.unknown} subtitle={p.lastSeen} />
-            </Reveal>
-          </div>
-        </Phone>
+        <div className="grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-5" role="img" aria-label={t.human.title}>
+          {t.human.contacts.map((contact, i) => {
+            const Icon = icons[i]
+            return (
+              <Reveal key={contact.label} delay={300 + i * 350} className="flex min-w-0 flex-col items-center gap-3 rounded-2xl bg-card/60 p-3 ring-1 ring-foreground/10 sm:p-4">
+                <Phone signal="none" className="w-[min(24vw,128px)]" dimmed label={`${contact.label}: ${contact.message}`}>
+                  <div className="flex flex-1 flex-col justify-end gap-[0.45em]">
+                    <Notification
+                      app={p.messages}
+                      title={contact.label}
+                      body={contact.message}
+                      time={p.now}
+                      icon={<Icon className="size-[0.9em]" />}
+                      alert={i === 3 ? 'Sürgős' : undefined}
+                    />
+                  </div>
+                </Phone>
+                <span className="text-center text-sm font-semibold text-foreground sm:text-base">{contact.label}</span>
+              </Reveal>
+            )
+          })}
+        </div>
       }
     >
       <Eyebrow>{t.human.eyebrow}</Eyebrow>
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t.human.title}</h2>
       <ul className="flex flex-col gap-5">
         {t.human.lines.map((line, i) => {
           const Icon = icons[i]

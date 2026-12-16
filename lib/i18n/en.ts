@@ -116,6 +116,7 @@ export const en = {
   },
   human: {
     eyebrow: 'The human problem',
+    title: 'The people who need an answer',
     lines: [
       "Your family doesn't know where you are.",
       "Your team doesn't know if you're safe.",
@@ -124,6 +125,12 @@ export const en = {
     familyLabel: 'Family',
     teamLabel: 'Team',
     pictureLabel: 'Shared picture',
+    contacts: [
+      { label: 'Family · child', phoneName: 'My child', message: 'Are you coming home? Please answer.' },
+      { label: 'Mom', phoneName: 'Mom', message: 'I am safe. I will call when I can.' },
+      { label: 'Team lead', phoneName: 'Bela', message: 'Confirm your team is accounted for.' },
+      { label: 'The boss', phoneName: 'The boss', message: 'Power is out. Buy backup power now — otherwise we lose millions (€).' },
+    ],
   },
   another: {
     eyebrow: 'Another way',

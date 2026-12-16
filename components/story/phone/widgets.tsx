@@ -163,6 +163,7 @@ export function Notification({
   time,
   icon,
   alert,
+  className,
 }: {
   app: string
   title: string
@@ -170,9 +171,10 @@ export function Notification({
   time: string
   icon: ReactNode
   alert?: string
+  className?: string
 }) {
   return (
-    <div className="rounded-[1.1em] bg-card/75 p-[0.7em] ring-1 ring-foreground/5 backdrop-blur">
+    <div className={cn('rounded-[1.1em] bg-card/75 p-[0.7em] ring-1 ring-foreground/5 backdrop-blur', className)}>
       <div className="flex items-center justify-between text-[0.62em] uppercase tracking-wide text-muted-foreground">
         <span className="flex items-center gap-[0.4em]">
           <span className="flex size-[1.6em] items-center justify-center rounded-[0.45em] bg-primary/15 text-primary">{icon}</span>

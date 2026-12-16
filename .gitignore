@@ -2,6 +2,10 @@
 
 # dependencies
 /node_modules
+/.pnpm-store/
+
+# local agent/runtime files
+/AGENTS.md
 
 # next.js
 /.next/
